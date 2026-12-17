@@ -1,0 +1,24 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style="rounded", label="Начало: findMaxRequests(buf, n)"];
+  d1 [shape=diamond, margin="0.02,0.02", label="buf = NULL\nили n ≤ 0?"];
+  p0 [shape=box, label="best = 0; i = 1"];
+  d2 [shape=diamond, margin="0.02,0.02", label="i < n?"];
+  d3 [shape=diamond, margin="0.02,0.02", label="buf[i].requests >\nbuf[best].requests?"];
+  p1 [shape=box, label="best = i"];
+  p2 [shape=box, label="i++"];
+  t28 [shape=box, style="rounded", label="Конец: возврат -1"];
+  t29 [shape=box, style="rounded", label="Конец: возврат best"];
+  s -> d1;
+  d1 -> t28 [label="да"];
+  d1 -> p0 [label="нет"];
+  p0 -> d2;
+  d2 -> t29 [label="нет"];
+  d2 -> d3 [label="да"];
+  d3 -> p1 [label="да"];
+  p1 -> p2;
+  d3 -> p2 [label="нет"];
+  p2 -> d2;
+}

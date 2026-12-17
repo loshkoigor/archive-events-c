@@ -1,0 +1,38 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style="rounded", label="Начало: filterDuplicates(src, n, dst)"];
+  d1 [shape=diamond, margin="0.02,0.02", label="src или dst = NULL\nили n ≤ 0?"];
+  p0 [shape=box, label="k = 0; i = 0"];
+  d2 [shape=diamond, margin="0.02,0.02", label="i < n?"];
+  p1 [shape=box, label="dup = 0; j = 0"];
+  d3 [shape=diamond, margin="0.02,0.02", label="j < k?"];
+  r1 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">isDuplicate(&amp;src[i], &amp;dst[j])</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
+  d4 [shape=diamond, margin="0.02,0.02", label="Дубликат?"];
+  p2 [shape=box, label="dup = 1"];
+  p3 [shape=box, label="j++"];
+  d5 [shape=diamond, margin="0.02,0.02", label="dup = 0?"];
+  p4 [shape=box, label="dst[k] = src[i]; k++"];
+  p5 [shape=box, label="i++"];
+  t22 [shape=box, style="rounded", label="Конец: возврат 0"];
+  t23 [shape=box, style="rounded", label="Конец: возврат k"];
+  s -> d1;
+  d1 -> t22 [label="да"];
+  d1 -> p0 [label="нет"];
+  p0 -> d2;
+  d2 -> t23 [label="нет"];
+  d2 -> p1 [label="да"];
+  p1 -> d3;
+  d3 -> r1 [label="да"];
+  d3 -> d5 [label="нет"];
+  r1 -> d4;
+  d4 -> p2 [label="да"];
+  d4 -> p3 [label="нет"];
+  p3 -> d3;
+  p2 -> d5;
+  d5 -> p4 [label="да"];
+  p4 -> p5;
+  d5 -> p5 [label="нет"];
+  p5 -> d2;
+}

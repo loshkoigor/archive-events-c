@@ -1,0 +1,22 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
+  node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
+  edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
+  s [shape=box, style="rounded", label="Начало: compareByTime(a, b)"];
+  p1 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">x = (Event*)a; y = (Event*)b;<BR/>tx = toMinutes(x); ty = toMinutes(y)</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
+  d1 [shape=diamond, margin="0.02,0.02", label="tx ≠ ty?"];
+  d2 [shape=diamond, margin="0.02,0.02", label="x->node ≠ y->node?"];
+  d3 [shape=diamond, margin="0.02,0.02", label="x->requests ≠\ny->requests?"];
+  t24 [shape=box, style="rounded", label="Конец: возврат знака (tx − ty)"];
+  t25 [shape=box, style="rounded", label="Конец: возврат знака\n(x->node − y->node)"];
+  t26 [shape=box, style="rounded", label="Конец: возврат знака\n(x->requests − y->requests)"];
+  t27 [shape=box, style="rounded", label="Конец: возврат знака\n(x->failures − y->failures)"];
+  s -> p1;
+  p1 -> d1;
+  d1 -> t24 [label="да"];
+  d1 -> d2 [label="нет"];
+  d2 -> t25 [label="да"];
+  d2 -> d3 [label="нет"];
+  d3 -> t26 [label="да"];
+  d3 -> t27 [label="нет"];
+}
