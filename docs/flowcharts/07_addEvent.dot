@@ -2,11 +2,11 @@ digraph G {
   graph [rankdir=TB, nodesep=0.22, ranksep=0.17, fontname="Liberation Sans", splines=true, pad=0.15];
   node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
   edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
-  s [shape=box, style="rounded", label="Начало: addEvent(buf, count, maxEvents, ev)"];
-  d1 [shape=diamond, margin="0.02,0.02", label="buf, count или ev\n= NULL?"];
-  d2 [shape=diamond, margin="0.02,0.02", label="*count < 0 или\n*count ≥ maxEvents?"];
-  p1 [shape=box, label="buf[*count] = *ev"];
-  p2 [shape=box, label="(*count)++"];
+  s [shape=box, style="rounded", label="Начало"];
+  d1 [shape=diamond, margin="0.02,0.02", label="Нет буфера, счётчика\nили события?"];
+  d2 [shape=diamond, margin="0.02,0.02", label="Размер отрицателен\nили буфер полон?"];
+  p1 [shape=box, label="Поместить событие\nв следующую ячейку буфера"];
+  p2 [shape=box, label="Увеличить размер буфера на 1"];
   e [shape=box, style="rounded", label="Конец: возврат 1"];
   t18 [shape=box, style="rounded", label="Конец: возврат 0"];
   t19 [shape=box, style="rounded", label="Конец: возврат 0"];
