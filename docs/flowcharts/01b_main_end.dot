@@ -3,10 +3,10 @@ digraph G {
   node  [fontname="Liberation Sans", fontsize=11, margin="0.1,0.04"];
   edge  [fontname="Liberation Sans", fontsize=10, arrowsize=0.7];
   cc [shape=circle, width=0.38, fixedsize=true, label="1"];
-  d7 [shape=diamond, margin="0.02,0.02", label="count > 0?"];
-  r6 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">written = archivePeriod(<BR/>buffer, count, out, &amp;st, &amp;maxEv)</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
-  d8 [shape=diamond, margin="0.02,0.02", label="written < 0?"];
-  a7 [shape=box, label="periods++;\nотчёт периода"];
+  d7 [shape=diamond, margin="0.02,0.02", label="В буфере есть события?"];
+  r6 [shape=none, margin=0, width=0, height=0, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD WIDTH="7" SIDES="LTBR"></TD><TD SIDES="TB">Архивировать остаток буфера</TD><TD WIDTH="7" SIDES="LTBR"></TD></TR></TABLE>>];
+  d8 [shape=diamond, margin="0.02,0.02", label="Ошибка записи?"];
+  a7 [shape=box, label="Учесть период\nи вывести отчёт"];
   io1 [shape=parallelogram, label="Печать итоговой статистики"];
   a8 [shape=box, label="Закрыть файлы"];
   e0 [shape=box, style="rounded", label="Конец (код 0)"];
